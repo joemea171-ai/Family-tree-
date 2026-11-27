@@ -1,6 +1,7 @@
 {
   "name": "Family Tree by JomexKing",
   "short_name": "Family Tree",
+  "description": "A beautiful app to build and connect your family tree.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0f1115",
