@@ -1,768 +1,90 @@
- #1a2b1e; --surface-2: #24382a;
-      --border: #365040; --text: #e0f2e0; --text-dim: #8fb098;
-      --accent: #4ade80; --accent-2: #22c55e;
-      --success: #84cc16; --danger: #f87171; --heart: #fda4af;
-      --shadow: 0 4px 20px rgba(0,0,0,0.4);
-    }
-
-    /* ---------- BASE ---------- */
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      transition: background 0.3s, color 0.3s;
-      font-size: 15px;
-      line-height: 1.5;
-      overflow-x: hidden;
-    }
-
-    /* ---------- SPLASH SCREEN ---------- */
-    #splash {
-      position: fixed;
-      inset: 0;
-      background: var(--bg);
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      transition: opacity 0.6s ease, visibility 0.6s;
-    }
-    #splash.hide {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .splash-icon {
-      font-size: 72px;
-      margin-bottom: 20px;
-      animation: popIn 0.8s ease-out;
-    }
-    .splash-title {
-      font-size: 34px;
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: 0.5px;
-      animation: slideUpFade 0.7s ease-out 0.2s both;
-    }
-    .splash-sub {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--accent);
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-top: 8px;
-      animation: slideUpFade 0.7s ease-out 0.45s both;
-    }
-    .splash-loader {
-      margin-top: 40px;
-      width: 120px;
-      height: 4px;
-      background: var(--surface-2);
-      border-radius: 2px;
-      overflow: hidden;
-      animation: slideUpFade 0.7s ease-out 0.6s both;
-    }
-    .splash-loader::after {
-      content: '';
-      display: block;
-      width: 40%;
-      height: 100%;
-      background: var(--accent);
-      border-radius: 2px;
-      animation: loadBar 1.4s ease-in-out infinite;
-    }
-    @keyframes popIn {
-      0% { transform: scale(0.3); opacity: 0; }
-      70% { transform: scale(1.1); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-    @keyframes slideUpFade {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes loadBar {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(350%); }
-    }
-
-    /* ---------- APP BAR ---------- */
-    .appbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
-    }
-    .appbar-title { text-align: center; line-height: 1.15; }
-    .appbar-title h1 {
-      margin: 0;
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      color: var(--text);
-    }
-    .appbar-title .dev {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent);
-      letter-spacing: 0.5px;
-      margin-top: 3px;
-      text-transform: uppercase;
-    }
-
-    /* ---------- THEME SWITCHER ---------- */
-    .theme-btn {
-      position: absolute;
-      right: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s;
-    }
-    .theme-btn:active { transform: translateY(-50%) scale(0.96); }
-
-    .theme-picker {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.5);
-      z-index: 100;
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-    }
-    .theme-picker.show { display: flex; }
-    .theme-sheet {
-      background: var(--surface);
-      width: 100%;
-      max-width: 500px;
-      border-radius: 20px 20px 0 0;
-      padding: 20px;
-      animation: slideUp 0.25s ease-out;
-    }
-    @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
-    .theme-sheet h3 { margin: 0 0 16px; font-size: 17px; color: var(--text); }
-    .theme-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .theme-option {
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--surface-2);
-      color: var(--text);
-      font-weight: 500;
-      font-size: 14px;
-      transition: all 0.2s;
-    }
-    .theme-option:active { transform: scale(0.97); }
-    .theme-option.active {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
-    }
-    .theme-swatch {
-      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
-    }
-
-    /* ---------- CONTAINER ---------- */
-    .container {
-      padding: 16px;
-      max-width: 700px;
-      margin: 0 auto;
-      padding-bottom: 40px;
-    }
-
-    /* ---------- STATS ---------- */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .stat {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px;
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
-    .stat-value { font-size: 22px; font-weight: 700; color: var(--accent); }
-    .stat-label {
-      font-size: 11px; color: var(--text-dim);
-      text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px;
-    }
-
-    /* ---------- SECTION CARD ---------- */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-    }
-    .card-title {
-      font-size: 15px; font-weight: 700; color: var(--text);
-      margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
-    }
-    .card-title .icon { font-size: 16px; }
-
-    /* ---------- INPUTS ---------- */
-    input, select {
-      width: 100%;
-      padding: 12px 14px;
-      margin: 5px 0;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 15px;
-      font-family: inherit;
-      outline: none;
-      transition: border 0.2s, box-shadow 0.2s;
-    }
-    input:focus, select:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
-    }
-    input::placeholder { color: var(--text-dim); }
-
-    /* ---------- BUTTONS ---------- */
-    button { font-family: inherit; cursor: pointer; border: none; transition: all 0.15s; }
-    .btn-primary {
-      width: 100%;
-      padding: 13px;
-      border-radius: 10px;
-      background: var(--accent);
-      color: white;
-      font-size: 15px;
-      font-weight: 600;
-      margin-top: 10px;
-      box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 30%, transparent);
-    }
-    .btn-primary:active { transform: scale(0.98); background: var(--accent-2); }
-
-    .btn-sm {
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .btn-add { background: color-mix(in srgb, var(--success) 20%, transparent); color: var(--success); }
-    .btn-del { background: color-mix(in srgb, var(--danger) 20%, transparent); color: var(--danger); }
-    .btn-sm:active { transform: scale(0.95); }
-
-    /* ---------- TREE ---------- */
-    .tree { display: flex; flex-direction: column; gap: 8px; }
-    .couple-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      position: relative;
-      box-shadow: var(--shadow);
-      transition: transform 0.2s, box-shadow 0.2s;
-      animation: fadeIn 0.3s ease-out;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .couple-card:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 24px rgba(0,0,0,0.15);
-    }
-    .couple-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-    .avatars { display: flex; flex-shrink: 0; }
-    .avatar {
-      width: 40px; height: 40px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: white;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 15px;
-      border: 2px solid var(--surface);
-      margin-left: -10px;
-    }
-    .avatar:first-child { margin-left: 0; }
-    .avatar.spouse { background: linear-gradient(135deg, var(--heart), #c026d3); }
-    .couple-names { flex: 1; min-width: 0; }
-    .names-line {
-      font-weight: 700; font-size: 15px; color: var(--text);
-      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-    }
-    .heart { color: var(--heart); font-size: 14px; }
-    .meta-line { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
-    .actions {
-      display: flex; gap: 6px; flex-wrap: wrap;
-      padding-top: 10px; border-top: 1px solid var(--border);
-    }
-    .children {
-      margin-left: 18px; padding-left: 16px;
-      border-left: 2px dashed var(--border);
-      margin-top: 8px;
-      display: flex; flex-direction: column; gap: 8px;
-    }
-
-    /* ---------- EMPTY STATE ---------- */
-    .empty { text-align: center; padding: 40px 20px; color: var(--text-dim); }
-    .empty-icon { font-size: 48px; margin-bottom: 12px; opacity: 0.6; }
-    .empty-title { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
-    .empty-desc { font-size: 13px; }
-
-    /* ---------- MODAL ---------- */
-    .modal-bg {
-      display: none; position: fixed; inset: 0;
-      background: rgba(0,0,0,0.6); z-index: 100;
-      align-items: flex-end; justify-content: center;
-      animation: fadeIn 0.2s;
-    }
-    .modal-bg.show { display: flex; }
-    .modal {
-      background: var(--surface);
-      border-radius: 20px 20px 0 0;
-      padding: 20px;
-      width: 100%; max-width: 500px;
-      animation: slideUp 0.25s ease-out;
-    }
-    .modal h3 { margin: 0 0 16px; font-size: 17px; color: var(--text); }
-    .modal-actions { display: flex; gap: 10px; margin-top: 10px; }
-    .modal-actions button {
-      flex: 1; padding: 13px; border-radius: 10px;
-      font-size: 15px; font-weight: 600;
-    }
-    .btn-cancel { background: var(--surface-2); color: var(--text); }
-    .btn-confirm { background: var(--accent); color: white; }
-
-    /* ---------- HELP TEXT ---------- */
-    .hint {
-      font-size: 12px; color: var(--text-dim);
-      margin-top: 10px; line-height: 1.5;
-    }
-
-    /* ---------- ABOUT SECTION ---------- */
-    .about {
-      margin-top: 24px;
-      padding: 20px;
-      background: linear-gradient(
-        135deg,
-        color-mix(in srgb, var(--accent) 10%, var(--surface)),
-        color-mix(in srgb, var(--heart) 10%, var(--surface))
-      );
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      text-align: center;
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
-    }
-    .about::before {
-      content: '';
-      position: absolute;
-      top: -50%; right: -50%;
-      width: 200%; height: 200%;
-      background: radial-gradient(circle,
-        color-mix(in srgb, var(--accent) 15%, transparent) 0%,
-        transparent 60%);
-      pointer-events: none;
-    }
-    .about-logo {
-      width: 56px; height: 56px;
-      margin: 0 auto 12px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: flex; align-items: center; justify-content: center;
-      font-size: 26px; font-weight: 800;
-      color: white;
-      box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 40%, transparent);
-      position: relative;
-      z-index: 1;
-    }
-    .about-name {
-      font-size: 20px; font-weight: 800;
-      color: var(--text);
-      letter-spacing: 0.3px;
-      position: relative; z-index: 1;
-    }
-    .about-role {
-      font-size: 12px;
-      color: var(--accent);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      margin-top: 4px;
-      position: relative; z-index: 1;
-    }
-    .about-desc {
-      font-size: 13px;
-      color: var(--text-dim);
-      margin-top: 12px;
-      line-height: 1.6;
-      max-width: 320px;
-      margin-left: auto; margin-right: auto;
-      position: relative; z-index: 1;
-    }
-    .about-divider {
-      height: 1px;
-      background: var(--border);
-      margin: 16px 0;
-      position: relative; z-index: 1;
-    }
-    .about-meta {
-      display: flex; justify-content: center; gap: 16px;
-      font-size: 11px; color: var(--text-dim);
-      position: relative; z-index: 1;
-    }
-    .about-meta span { display: flex; align-items: center; gap: 4px; }
-    .about-signature {
-      font-size: 11px;
-      color: var(--text-dim);
-      font-style: italic;
-      margin-top: 14px;
-      opacity: 0.7;
-      position: relative; z-index: 1;
-    }
-    .about-heart {
-      display: inline-block;
-      color: var(--heart);
-      animation: beat 1.6s ease-in-out infinite;
-    }
-    @keyframes beat {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.2); }
-    }
-  </style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family Tree</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#0f1115;--surface:#1a1d24;--surface-2:#232733;--border:#2e3440;--text:#e5e9f0;--text-dim:#8a93a6;--accent:#6c9eff;--accent-2:#4a7dd6;--success:#4ade80;--danger:#f87171;--heart:#f472b6;--shadow:0 4px 20px rgba(0,0,0,0.3);--radius:14px}
+[data-theme="light"]{--bg:#f5f7fa;--surface:#fff;--surface-2:#eef1f6;--border:#dde2eb;--text:#1e2430;--text-dim:#6b7280;--accent:#3b82f6;--accent-2:#2563eb;--success:#22c55e;--danger:#ef4444;--heart:#ec4899;--shadow:0 4px 20px rgba(0,0,0,0.08)}
+[data-theme="ocean"]{--bg:#06141f;--surface:#0d2233;--surface-2:#133048;--border:#1e4a6b;--text:#d4edfc;--text-dim:#6b9bc4;--accent:#38bdf8;--accent-2:#0ea5e9;--success:#34d399;--danger:#fb7185;--heart:#f472b6;--shadow:0 4px 20px rgba(0,0,0,0.4)}
+[data-theme="forest"]{--bg:#0f1a12;--surface:#1a2b1e;--surface-2:#24382a;--border:#365040;--text:#e0f2e0;--text-dim:#8fb098;--accent:#4ade80;--accent-2:#22c55e;--success:#84cc16;--danger:#f87171;--heart:#fda4af;--shadow:0 4px 20px rgba(0,0,0,0.4)}
+*{box-sizing:border-box}body{font-family:sans-serif;background:var(--bg);color:var(--text);margin:0;padding:0;min-height:100vh;transition:0.3s;font-size:15px}
+#splash{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:0.6s}#splash.hide{opacity:0;visibility:hidden}
+.splash-icon{font-size:72px;margin-bottom:20px}.splash-title{font-size:34px;font-weight:800}.splash-sub{font-size:14px;color:var(--accent);letter-spacing:3px;margin-top:8px;font-weight:700}
+.splash-loader{margin-top:40px;width:120px;height:4px;background:var(--surface-2);border-radius:2px;overflow:hidden}.splash-loader::after{content:'';display:block;width:40%;height:100%;background:var(--accent);animation:lb 1.4s infinite}@keyframes lb{0%{transform:translateX(-100%)}100%{transform:translateX(350%)}}
+.appbar{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--border);padding:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(0,0,0,0.08)}
+.appbar-title{text-align:center;line-height:1.15}.appbar-title h1{margin:0;font-size:24px;font-weight:800}.appbar-title .dev{font-size:12px;font-weight:600;color:var(--accent);margin-top:3px;text-transform:uppercase}
+.theme-btn{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:var(--surface-2);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:10px;font-size:13px}
+.theme-picker{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:100;display:none;align-items:flex-end}.theme-picker.show{display:flex}
+.theme-sheet{background:var(--surface);width:100%;border-radius:20px 20px 0 0;padding:20px}
+.theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.theme-option{border:2px solid var(--border);border-radius:12px;padding:14px;background:var(--surface-2);color:var(--text);font-weight:500;display:flex;align-items:center;gap:10px}.theme-option.active{border-color:var(--accent)}
+.theme-swatch{width:24px;height:24px;border-radius:50%}
+.container{padding:16px;max-width:700px;margin:0 auto;padding-bottom:40px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px;text-align:center}
+.stat-value{font-size:22px;font-weight:700;color:var(--accent)}.stat-label{font-size:11px;color:var(--text-dim);text-transform:uppercase}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:16px}
+.card-title{font-size:15px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+input,select{width:100%;padding:12px 14px;margin:5px 0;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:15px;outline:none}
+button{font-family:inherit;cursor:pointer;border:none}
+.btn-primary{width:100%;padding:13px;border-radius:10px;background:var(--accent);color:white;font-size:15px;font-weight:600;margin-top:10px}
+.btn-sm{padding:7px 12px;border-radius:8px;font-size:12px;font-weight:600;display:inline-flex;gap:4px}
+.btn-add{background:rgba(74,222,128,0.2);color:var(--success)}.btn-del{background:rgba(248,113,113,0.2);color:var(--danger)}
+.tree{display:flex;flex-direction:column;gap:8px}
+.couple-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:8px}
+.couple-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.avatars{display:flex}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--accent);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;border:2px solid var(--surface);margin-left:-10px}.avatar:first-child{margin-left:0}.avatar.spouse{background:var(--heart)}
+.couple-names{flex:1}.names-line{font-weight:700;font-size:15px;display:flex;gap:6px;flex-wrap:wrap}.heart{color:var(--heart)}
+.actions{display:flex;gap:6px;padding-top:10px;border-top:1px solid var(--border)}
+.children{margin-left:18px;padding-left:16px;border-left:2px dashed var(--border);margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.empty{text-align:center;padding:40px 20px;color:var(--text-dim)}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:100;align-items:flex-end}.modal-bg.show{display:flex}
+.modal{background:var(--surface);border-radius:20px 20px 0 0;padding:20px;width:100%;max-width:500px}
+.modal-actions{display:flex;gap:10px;margin-top:10px}.modal-actions button{flex:1;padding:13px;border-radius:10px;font-weight:600}
+.btn-cancel{background:var(--surface-2);color:var(--text)}.btn-confirm{background:var(--accent);color:white}
+.hint{font-size:12px;color:var(--text-dim);margin-top:10px}
+.about{margin-top:24px;padding:20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);text-align:center}
+.about-logo{width:56px;height:56px;margin:0 auto 12px;border-radius:16px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:white}
+.about-name{font-size:20px;font-weight:800}.about-role{font-size:12px;color:var(--accent);font-weight:600;text-transform:uppercase}
+.about-desc{font-size:13px;color:var(--text-dim);margin-top:12px}.about-divider{height:1px;background:var(--border);margin:16px 0}
+.about-meta{display:flex;justify-content:center;gap:16px;font-size:11px;color:var(--text-dim)}
+.about-signature{font-size:11px;color:var(--text-dim);font-style:italic;margin-top:14px}
+</style>
 </head>
 <body data-theme="dark">
-
-  <!-- SPLASH SCREEN -->
-  <div id="splash">
-    <div class="splash-icon">🌳</div>
-    <div class="splash-title">Family Tree</div>
-    <div class="splash-sub">by JomexKing</div>
-    <div class="splash-loader"></div>
-  </div>
-
-  <!-- APP BAR -->
-  <div class="appbar">
-    <div class="appbar-title">
-      <h1>Family Tree</h1>
-      <div class="dev">by JomexKing</div>
-    </div>
-    <button class="theme-btn" onclick="openThemePicker()">
-      🎨 <span id="themeName">Dark</span>
-    </button>
-  </div>
-
-  <div class="container">
-
-    <div class="stats">
-      <div class="stat">
-        <div class="stat-value" id="statPeople">0</div>
-        <div class="stat-label">People</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value" id="statCouples">0</div>
-        <div class="stat-label">Couples</div>
-      </div>
-      <div class="stat">
-        <div class="stat-value" id="statGen">0</div>
-        <div class="stat-label">Generations</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title"><span class="icon">➕</span> Add a Couple</div>
-      <input id="husband" placeholder="Husband's name" autocomplete="off" />
-      <input id="wife" placeholder="Wife's name" autocomplete="off" />
-      <select id="rootParent">
-        <option value="">Top of tree (no parent couple)</option>
-      </select>
-      <button class="btn-primary" onclick="addCouple()">Add to Family Tree</button>
-      <div class="hint">💡 Leave parent as "Top of tree" for grandparents. For married children, pick their parent couple.</div>
-    </div>
-
-    <div class="card-title" style="padding: 0 4px;"><span class="icon">🧬</span> Family Structure</div>
-    <div id="tree" class="tree"></div>
-
-    <!-- ABOUT SECTION -->
-    <div class="about">
-      <div class="about-logo">JK</div>
-      <div class="about-name">JomexKing</div>
-      <div class="about-role">Developer &amp; Creator</div>
-      <div class="about-desc">
-        Family Tree is a personal project built to help families preserve their history, connect generations, and keep memories alive — one name at a time.
-      </div>
-      <div class="about-divider"></div>
-      <div class="about-meta">
-        <span>📱 Version 1.0</span>
-        <span>🌳 Family Tree App</span>
-      </div>
-      <div class="about-signature">
-        Crafted with <span class="about-heart">❤</span> by JomexKing
-      </div>
-    </div>
-
-  </div>
-
-  <!-- ADD CHILD MODAL -->
-  <div class="modal-bg" id="childModal">
-    <div class="modal">
-      <h3 id="childModalTitle">Add Child</h3>
-      <input id="childName" placeholder="Child's name" autocomplete="off" />
-      <input id="childSpouse" placeholder="Spouse (if married — optional)" autocomplete="off" />
-      <input id="childYear" type="number" placeholder="Birth year (optional)" inputmode="numeric" />
-      <div class="modal-actions">
-        <button class="btn-cancel" onclick="closeChildModal()">Cancel</button>
-        <button class="btn-confirm" onclick="confirmChild()">Add Child</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- THEME PICKER -->
-  <div class="theme-picker" id="themePicker">
-    <div class="theme-sheet">
-      <h3>🎨 Choose Theme</h3>
-      <div class="theme-grid" id="themeGrid"></div>
-      <button class="btn-cancel" style="width:100%;padding:13px;border-radius:10px;font-weight:600" onclick="closeThemePicker()">Close</button>
-    </div>
-  </div>
-
-  <script>
-    /* ---------- THEME ---------- */
-    const THEMES = {
-      dark:   { name: 'Dark',   swatch: 'linear-gradient(135deg,#0f1115,#6c9eff)' },
-      light:  { name: 'Light',  swatch: 'linear-gradient(135deg,#f5f7fa,#3b82f6)' },
-      ocean:  { name: 'Ocean',  swatch: 'linear-gradient(135deg,#06141f,#38bdf8)' },
-      forest: { name: 'Forest', swatch: 'linear-gradient(135deg,#0f1a12,#4ade80)' }
-    };
-
-    function setTheme(name) {
-      document.body.setAttribute('data-theme', name);
-      document.getElementById('themeName').textContent = THEMES[name].name;
-      localStorage.setItem('familyTheme', name);
-      renderThemeGrid();
-    }
-    function openThemePicker() {
-      document.getElementById('themePicker').classList.add('show');
-      renderThemeGrid();
-    }
-    function closeThemePicker() {
-      document.getElementById('themePicker').classList.remove('show');
-    }
-    function renderThemeGrid() {
-      const current = document.body.getAttribute('data-theme');
-      const grid = document.getElementById('themeGrid');
-      grid.innerHTML = '';
-      Object.keys(THEMES).forEach(key => {
-        const el = document.createElement('div');
-        el.className = 'theme-option' + (key === current ? ' active' : '');
-        el.innerHTML = `
-          <div class="theme-swatch" style="background:${THEMES[key].swatch}"></div>
-          <span>${THEMES[key].name}</span>
-        `;
-        el.onclick = () => setTheme(key);
-        grid.appendChild(el);
-      });
-    }
-    setTheme(localStorage.getItem('familyTheme') || 'dark');
-
-    /* ---------- SPLASH ---------- */
-    window.addEventListener('load', () => {
-      setTimeout(() => {
-        document.getElementById('splash').classList.add('hide');
-      }, 2200);
-    });
-
-    /* ---------- DATA ---------- */
-    let family = JSON.parse(localStorage.getItem('familyTreeV3') || '[]');
-    let currentParentId = null;
-
-    function save() {
-      localStorage.setItem('familyTreeV3', JSON.stringify(family));
-    }
-    function initials(name) {
-      if (!name) return '?';
-      return name.trim().split(/\s+/).map(w => w[0]).slice(0,2).join('').toUpperCase();
-    }
-
-    /* ---------- ACTIONS ---------- */
-    function addCouple() {
-      const husband = document.getElementById('husband').value.trim();
-      const wife = document.getElementById('wife').value.trim();
-      const parent = document.getElementById('rootParent').value;
-      if (!husband && !wife) { alert('Please enter at least one name'); return; }
-      family.push({
-        id: Date.now(),
-        husband: husband || '', wife: wife || '',
-        year: '', parent: parent || null
-      });
-      save();
-      document.getElementById('husband').value = '';
-      document.getElementById('wife').value = '';
-      document.getElementById('rootParent').value = '';
-      render();
-    }
-
-    function openChildModal(parentId, parentLabel) {
-      currentParentId = parentId;
-      document.getElementById('childModalTitle').textContent = 'Add Child to ' + parentLabel;
-      document.getElementById('childModal').classList.add('show');
-      setTimeout(() => document.getElementById('childName').focus(), 100);
-    }
-    function closeChildModal() {
-      document.getElementById('childModal').classList.remove('show');
-      document.getElementById('childName').value = '';
-      document.getElementById('childSpouse').value = '';
-      document.getElementById('childYear').value = '';
-      currentParentId = null;
-    }
-    function confirmChild() {
-      const name = document.getElementById('childName').value.trim();
-      const spouse = document.getElementById('childSpouse').value.trim();
-      const year = document.getElementById('childYear').value;
-      if (!name) { alert('Please enter a name'); return; }
-      family.push({
-        id: Date.now(),
-        husband: name, wife: spouse, year: year,
-        parent: currentParentId
-      });
-      save();
-      closeChildModal();
-      render();
-    }
-
-    function deleteCouple(id) {
-      const item = family.find(f => f.id == id);
-      const label = [item.husband, item.wife].filter(Boolean).join(' & ');
-      if (!confirm('Delete ' + label + ' and ALL their descendants?')) return;
-      function collectChildren(parentId) {
-        let ids = [parentId];
-        family.filter(f => f.parent == parentId).forEach(c => {
-          ids = ids.concat(collectChildren(c.id));
-        });
-        return ids;
-      }
-      const toDelete = collectChildren(id);
-      family = family.filter(f => !toDelete.includes(f.id));
-      save();
-      render();
-    }
-
-    /* ---------- RENDER ---------- */
-    function render() {
-      const rootSelect = document.getElementById('rootParent');
-      rootSelect.innerHTML = '<option value="">Top of tree (no parent couple)</option>';
-      family.forEach(f => {
-        const opt = document.createElement('option');
-        opt.value = f.id;
-        opt.textContent = [f.husband, f.wife].filter(Boolean).join(' & ') || 'Unnamed';
-        rootSelect.appendChild(opt);
-      });
-
-      const peopleCount = family.reduce((n, f) => n + (f.husband ? 1 : 0) + (f.wife ? 1 : 0), 0);
-      const couplesCount = family.filter(f => f.husband && f.wife).length;
-      function generations(id = null) {
-        const kids = family.filter(f => f.parent == id);
-        if (kids.length === 0) return id === null ? 0 : 1;
-        return 1 + Math.max(...kids.map(k => generations(k.id)));
-      }
-      const genCount = family.length ? generations(null) : 0;
-
-      document.getElementById('statPeople').textContent = peopleCount;
-      document.getElementById('statCouples').textContent = couplesCount;
-      document.getElementById('statGen').textContent = genCount;
-
-      const tree = document.getElementById('tree');
-      tree.innerHTML = '';
-      const roots = family.filter(f => !f.parent);
-      if (roots.length === 0) {
-        tree.innerHTML = `
-          <div class="empty">
-            <div class="empty-icon">🌱</div>
-            <div class="empty-title">Your tree is empty</div>
-            <div class="empty-desc">Add the grandparents above to start building your family tree.</div>
-          </div>`;
-        return;
-      }
-      roots.forEach(r => tree.appendChild(buildNode(r)));
-    }
-
-    function buildNode(item) {
-      const wrap = document.createElement('div');
-      const card = document.createElement('div');
-      card.className = 'couple-card';
-      const labelText = [item.husband, item.wife].filter(Boolean).join(' & ');
-
-      let avatarHTML = item.husband && item.wife
-        ? `<div class="avatars">
-             <div class="avatar">${initials(item.husband)}</div>
-             <div class="avatar spouse">${initials(item.wife)}</div>
-           </div>`
-        : `<div class="avatars">
-             <div class="avatar">${initials(item.husband || item.wife)}</div>
-           </div>`;
-
-      const namesHTML = item.husband && item.wife
-        ? `${item.husband} <span class="heart">❤</span> ${item.wife}`
-        : (item.husband || item.wife || 'Unnamed');
-
-      card.innerHTML = `
-        <div class="couple-row">
-          ${avatarHTML}
-          <div class="couple-names">
-            <div class="names-line">${namesHTML}</div>
-            ${item.year ? `<div class="meta-line">Born ${item.year}</div>` : ''}
-          </div>
-        </div>
-        <div class="actions">
-          <button class="btn-sm btn-add" onclick="openChildModal(${item.id}, '${labelText.replace(/'/g,"\\'")}')">➕ Add Child</button>
-          <button class="btn-sm btn-del" onclick="deleteCouple(${item.id})">🗑 Delete</button>
-        </div>`;
-      wrap.appendChild(card);
-
-      const children = family.filter(f => f.parent == item.id);
-      if (children.length > 0) {
-        const childBox = document.createElement('div');
-        childBox.className = 'children';
-        children.forEach(c => childBox.appendChild(buildNode(c)));
-        wrap.appendChild(childBox);
-      }
-      return wrap;
-    }
-
-    render();
-  </script>
+<div id="splash"><div class="splash-icon">🌳</div><div class="splash-title">Family Tree</div><div class="splash-sub">by JomexKing</div><div class="splash-loader"></div></div>
+<div class="appbar"><div class="appbar-title"><h1>Family Tree</h1><div class="dev">by JomexKing</div></div><button class="theme-btn" onclick="openThemePicker()">🎨 <span id="themeName">Dark</span></button></div>
+<div class="container">
+<div class="stats"><div class="stat"><div class="stat-value" id="statPeople">0</div><div class="stat-label">People</div></div><div class="stat"><div class="stat-value" id="statCouples">0</div><div class="stat-label">Couples</div></div><div class="stat"><div class="stat-value" id="statGen">0</div><div class="stat-label">Generations</div></div></div>
+<div class="card"><div class="card-title">➕ Add a Couple</div><input id="husband" placeholder="Husband's name"><input id="wife" placeholder="Wife's name"><select id="rootParent"><option value="">Top of tree (no parent couple)</option></select><button class="btn-primary" onclick="addCouple()">Add to Family Tree</button><div class="hint">💡 Leave parent as "Top of tree" for grandparents. For married children, pick their parent couple.</div></div>
+<div class="card-title">🧬 Family Structure</div><div id="tree" class="tree"></div>
+<div class="about"><div class="about-logo">JK</div><div class="about-name">JomexKing</div><div class="about-role">Developer & Creator</div><div class="about-desc">Family Tree is a personal project built to help families preserve their history, connect generations, and keep memories alive — one name at a time.</div><div class="about-divider"></div><div class="about-meta"><span>📱 Version 1.0</span><span>🌳 Family Tree App</span></div><div class="about-signature">Crafted with ❤ by JomexKing</div></div>
+</div>
+<div class="modal-bg" id="childModal"><div class="modal"><h3 id="childModalTitle">Add Child</h3><input id="childName" placeholder="Child's name"><input id="childSpouse" placeholder="Spouse (optional)"><input id="childYear" type="number" placeholder="Birth year (optional)"><div class="modal-actions"><button class="btn-cancel" onclick="closeChildModal()">Cancel</button><button class="btn-confirm" onclick="confirmChild()">Add Child</button></div></div></div>
+<div class="theme-picker" id="themePicker"><div class="theme-sheet"><h3>🎨 Choose Theme</h3><div class="theme-grid" id="themeGrid"></div><button class="btn-cancel" style="width:100%;padding:13px;border-radius:10px" onclick="closeThemePicker()">Close</button></div></div>
+<script>
+const THEMES={dark:{name:'Dark',swatch:'#6c9eff'},light:{name:'Light',swatch:'#3b82f6'},ocean:{name:'Ocean',swatch:'#38bdf8'},forest:{name:'Forest',swatch:'#4ade80'}};
+function setTheme(name){document.body.setAttribute('data-theme',name);document.getElementById('themeName').textContent=THEMES[name].name;localStorage.setItem('familyTheme',name);renderThemeGrid();}
+function openThemePicker(){document.getElementById('themePicker').classList.add('show');renderThemeGrid();}
+function closeThemePicker(){document.getElementById('themePicker').classList.remove('show');}
+function renderThemeGrid(){const c=document.body.getAttribute('data-theme');const g=document.getElementById('themeGrid');g.innerHTML='';Object.keys(THEMES).forEach(k=>{const e=document.createElement('div');e.className='theme-option'+(k===c?' active':'');e.innerHTML=`<div class="theme-swatch" style="background:${THEMES[k].swatch}"></div><span>${THEMES[k].name}</span>`;e.onclick=()=>setTheme(k);g.appendChild(e);});}
+setTheme(localStorage.getItem('familyTheme')||'dark');
+window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('splash').classList.add('hide');},2000);});
+let family=JSON.parse(localStorage.getItem('familyTreeV3')||'[]');let currentParentId=null;
+function save(){localStorage.setItem('familyTreeV3',JSON.stringify(family));}
+function initials(n){return n?n.trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase():'?';}
+function addCouple(){const h=document.getElementById('husband').value.trim();const w=document.getElementById('wife').value.trim();const p=document.getElementById('rootParent').value;if(!h&&!w){alert('Enter name');return;}family.push({id:Date.now(),husband:h,wife:w,parent:p||null});save();document.getElementById('husband').value='';document.getElementById('wife').value='';document.getElementById('rootParent').value='';render();}
+function openChildModal(id,label){currentParentId=id;document.getElementById('childModalTitle').textContent='Add Child to '+label;document.getElementById('childModal').classList.add('show');}
+function closeChildModal(){document.getElementById('childModal').classList.remove('show');document.getElementById('childName').value='';document.getElementById('childSpouse').value='';document.getElementById('childYear').value='';}
+function confirmChild(){const n=document.getElementById('childName').value.trim();const s=document.getElementById('childSpouse').value.trim();const y=document.getElementById('childYear').value;if(!n){alert('Enter name');return;}family.push({id:Date.now(),husband:n,wife:s,year:y,parent:currentParentId});save();closeChildModal();render();}
+function deleteCouple(id){if(!confirm('Delete this couple?'))return;function c(p){let i=[p];family.filter(f=>f.parent==p).forEach(x=>{i=i.concat(c(x.id));});return i;}const d=c(id);family=family.filter(f=>!d.includes(f.id));save();render();}
+function render(){const r=document.getElementById('rootParent');r.innerHTML='<option value="">Top of tree</option>';family.forEach(f=>{const o=document.createElement('option');o.value=f.id;o.textContent=[f.husband,f.wife].filter(Boolean).join(' & ');r.appendChild(o);});document.getElementById('statPeople').textContent=family.reduce((n,f)=>n+(f.husband?1:0)+(f.wife?1:0),0);document.getElementById('statCouples').textContent=family.filter(f=>f.husband&&f.wife).length;function g(id=null){const k=family.filter(f=>f.parent==id);if(k.length===0)return id===null?0:1;return 1+Math.max(...k.map(x=>g(x.id)));}document.getElementById('statGen').textContent=family.length?g(null):0;const t=document.getElementById('tree');t.innerHTML='';const roots=family.filter(f=>!f.parent);if(roots.length===0){t.innerHTML='<div class="empty"><div style="font-size:48px">🌱</div><div style="font-weight:bold">Your tree is empty</div></div>';return;}roots.forEach(x=>t.appendChild(buildNode(x)));}
+function buildNode(i){const w=document.createElement('div');const c=document.createElement('div');c.className='couple-card';const l=[i.husband,i.wife].filter(Boolean).join(' & ');let a=i.husband&&i.wife?`<div class="avatars"><div class="avatar">${initials(i.husband)}</div><div class="avatar spouse">${initials(i.wife)}</div></div>`:`<div class="avatars"><div class="avatar">${initials(i.husband||i.wife)}</div></div>`;const n=i.husband&&i.wife?`${i.husband} <span class="heart">❤</span> ${i.wife}`:(i.husband||i.wife||'Unnamed');c.innerHTML=`<div class="couple-row">${a}<div class="couple-names"><div class="names-line">${n}</div>${i.year?`<div style="font-size:12px;color:var(--text-dim)">Born ${i.year}</div>`:''}</div></div><div class="actions"><button class="btn-sm btn-add" onclick="openChildModal(${i.id},'${l.replace(/'/g,"\\'")}')">➕ Child</button><button class="btn-sm btn-del" onclick="deleteCouple(${i.id})">🗑 Delete</button></div>`;w.appendChild(c);const ch=family.filter(f=>f.parent==i.id);if(ch.length>0){const b=document.createElement('div');b.className='children';ch.forEach(x=>b.appendChild(buildNode(x)));w.appendChild(b);}return w;}
+render();
+</script>
 </body>
 </html>
